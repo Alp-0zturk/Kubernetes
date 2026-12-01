@@ -1,0 +1,48 @@
+(base) ~ % kubectl get all
+NAME                                    READY   STATUS    RESTARTS   AGE
+pod/mongo-deployment-697d766869-cxlkl   1/1     Running   0          36m
+pod/webapp-deployment-597787d84-lpxpt   1/1     Running   0          25m
+
+NAME                     TYPE        CLUSTER-IP       EXTERNAL-IP   PORT(S)          AGE
+service/kubernetes       ClusterIP   10.96.0.1        <none>        443/TCP          4h13m
+service/mongo-service    ClusterIP   10.107.74.137    <none>        27017/TCP        29m
+service/webapp-service   NodePort    10.111.147.162   <none>        3000:30000/TCP   35m
+
+NAME                                READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/mongo-deployment    1/1     1            1           36m
+deployment.apps/webapp-deployment   1/1     1            1           29m
+
+NAME                                          DESIRED   CURRENT   READY   AGE
+replicaset.apps/mongo-deployment-697d766869   1         1         1       36m
+replicaset.apps/webapp-deployment-597787d84   1         1         1       25m
+replicaset.apps/webapp-deployment-9b76f4bf8   0         0         0       29m
+(base) ~ % get configmap
+zsh: command not found: get
+(base) ~ %
+(base) ~ % kubectl get secret
+NAME           TYPE     DATA   AGE
+mongo-secret   Opaque   2      40m
+(base) ~ % kubectl get pod
+NAME                                READY   STATUS    RESTARTS   AGE
+mongo-deployment-697d766869-cxlkl   1/1     Running   0          37m
+webapp-deployment-597787d84-lpxpt   1/1     Running   0          26m
+(base) ~ % kubectl describe service webapp-service
+Name:                     webapp-service
+Namespace:                default
+Labels:                   <none>
+Annotations:              <none>
+Selector:                 app=webapp
+Type:                     NodePort
+IP Family Policy:         SingleStack
+IP Families:              IPv4
+IP:                       10.111.147.162
+IPs:                      10.111.147.162
+Port:                     <unset>  3000/TCP
+TargetPort:               3000/TCP
+NodePort:                 <unset>  30000/TCP
+Endpoints:                10.244.0.10:3000
+Session Affinity:         None
+External Traffic Policy:  Cluster
+Internal Traffic Policy:  Cluster
+Events:                   <none>
+(base):
